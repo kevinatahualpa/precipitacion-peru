@@ -49,6 +49,35 @@ const MENSUAL_RF = {
   "Áncash": [50.32, 52.83, 71.36, 36.70, 11.73, 3.78, 2.77, 5.02, 9.45, 28.40, 34.65, 45.83],
 };
 
+/* Predicción mensual por departamento para 2026 (Random Forest full, horizontes 1–12). */
+const MENSUAL_RF_2026 = {
+  "Amazonas": [171.60, 209.56, 233.01, 222.72, 194.77, 184.49, 153.14, 102.73, 154.02, 199.03, 149.85, 201.48],
+  "Apurímac": [131.97, 155.35, 114.26, 46.41, 9.48, 6.46, 7.09, 14.73, 21.58, 41.13, 63.28, 101.40],
+  "Arequipa": [40.96, 56.32, 41.58, 13.35, 1.81, 1.10, 1.94, 2.16, 3.51, 5.03, 9.15, 24.09],
+  "Ayacucho": [101.20, 114.16, 108.95, 45.68, 10.52, 8.40, 10.56, 17.20, 26.89, 40.95, 42.32, 80.27],
+  "Cajamarca": [97.93, 130.54, 154.68, 108.85, 63.44, 30.96, 22.14, 20.30, 41.75, 88.78, 86.03, 89.11],
+  "Callao": [0.24, 0.47, 0.33, 0.23, 0.55, 1.15, 1.95, 1.57, 1.66, 0.55, 0.70, 0.44],
+  "Cusco": [281.02, 285.37, 242.95, 128.66, 58.64, 51.30, 56.79, 53.82, 87.95, 171.36, 197.32, 250.62],
+  "Huancavelica": [102.30, 117.28, 123.66, 51.05, 16.46, 8.64, 6.82, 11.26, 26.36, 44.05, 48.82, 80.82],
+  "Huánuco": [249.53, 239.31, 259.07, 173.79, 110.68, 81.20, 68.87, 62.96, 96.89, 166.78, 196.03, 259.41],
+  "Ica": [4.34, 7.09, 6.28, 1.18, 0.26, 0.21, 0.28, 0.31, 0.30, 0.66, 0.90, 2.64],
+  "Junín": [227.53, 223.35, 237.24, 113.97, 74.75, 45.78, 39.52, 58.23, 92.62, 160.18, 146.83, 205.45],
+  "La Libertad": [48.79, 64.34, 75.66, 57.98, 17.00, 5.43, 3.61, 3.50, 10.28, 32.44, 36.06, 46.52],
+  "Lambayeque": [12.48, 23.85, 33.54, 22.63, 6.81, 1.60, 0.64, 0.81, 2.20, 5.36, 4.96, 6.62],
+  "Lima": [37.52, 50.09, 59.94, 22.35, 3.91, 1.12, 1.23, 2.28, 5.34, 12.23, 19.43, 34.84],
+  "Loreto": [235.96, 275.58, 284.43, 300.10, 239.14, 244.19, 178.26, 156.74, 208.03, 237.26, 246.49, 294.95],
+  "Madre de Dios": [376.07, 299.16, 291.90, 194.70, 124.82, 117.44, 56.89, 64.54, 109.92, 297.94, 296.95, 362.38],
+  "Moquegua": [47.50, 49.06, 36.10, 9.68, 1.29, 0.97, 1.81, 1.59, 1.57, 2.66, 8.75, 22.70],
+  "Pasco": [383.51, 322.62, 323.00, 164.25, 120.47, 89.45, 70.52, 79.18, 123.66, 208.21, 274.36, 336.12],
+  "Piura": [30.74, 74.71, 79.93, 43.81, 13.77, 4.27, 2.49, 2.73, 3.54, 9.00, 9.99, 17.74],
+  "Puno": [269.05, 253.74, 199.67, 95.24, 40.92, 50.49, 32.62, 35.98, 66.94, 141.43, 160.59, 218.03],
+  "San Martín": [164.69, 230.40, 230.84, 188.34, 122.28, 103.14, 89.27, 96.20, 132.09, 190.31, 190.13, 187.58],
+  "Tacna": [24.81, 30.10, 16.37, 4.25, 0.81, 0.72, 1.58, 1.27, 1.65, 1.53, 2.91, 10.26],
+  "Tumbes": [45.62, 94.06, 81.51, 41.79, 11.18, 1.88, 1.27, 0.37, 0.68, 1.60, 1.89, 12.18],
+  "Ucayali": [295.71, 258.45, 255.00, 187.41, 112.21, 85.42, 60.76, 79.84, 127.62, 187.52, 300.19, 341.53],
+  "Áncash": [41.65, 49.19, 72.00, 36.74, 11.77, 3.72, 2.66, 4.97, 9.42, 28.60, 35.30, 47.38],
+};
+
 const DATOS = {
 
   /* ── 1 · Identificación de la tesis ── */
@@ -298,9 +327,29 @@ const DATOS = {
     ]
   },
 
+  /* ── 6a · Predicción nacional 2026 (horizontes 1–12 de la misma recursión) ── */
+  proyeccion2026: {
+    anio: "2026",
+    modelo: "Random Forest full (modelo ganador)",
+    serie: [
+      { mes: "Ene", mm: 238.63 },
+      { mes: "Feb", mm: 243.15 },
+      { mes: "Mar", mm: 242.00 },
+      { mes: "Abr", mm: 208.03 },
+      { mes: "May", mm: 159.74 },
+      { mes: "Jun", mm: 145.63 },
+      { mes: "Jul", mm: 106.25 },
+      { mes: "Ago", mm: 107.46 },
+      { mes: "Set", mm: 131.33 },
+      { mes: "Oct", mm: 179.68 },
+      { mes: "Nov", mm: 190.42 },
+      { mes: "Dic", mm: 245.44 },
+    ]
+  },
+
   /* ── 6b · Predicción mensual por departamento (2027) ──
      Valores de Random Forest full para cada departamento y mes. */
-  mensual: { "2027": MENSUAL_RF },
+  mensual: { "2026": MENSUAL_RF_2026, "2027": MENSUAL_RF },
 
   /* ── 7 · Departamentos: precipitación media y geometría del mapa ──
         mm      : precipitación media mensual (mm/mes)
@@ -1273,6 +1322,37 @@ html[data-tema="oscuro"] .kband{color:var(--gold-2)}
     transition-duration:.001ms!important;
   }
 }
+
+/* selector de año (Sección 04) y botón Ampliar */
+.selector-proy{margin:2px 0 12px}
+.selector-proy button{font-size:13px;padding:6px 18px}
+.zona-ampliable{position:relative}
+.btn-ampliar{
+  position:absolute;top:0;right:0;z-index:2;display:inline-flex;align-items:center;gap:6px;
+  font:inherit;font-size:12px;font-weight:600;color:var(--accent);background:var(--surface);
+  border:1px solid var(--border-2);border-radius:999px;padding:5px 12px;cursor:pointer;
+}
+.btn-ampliar:hover{background:var(--surface-2)}
+.btn-ampliar svg{width:13px;height:13px}
+#modal-ampliar{position:fixed;inset:0;z-index:2000;display:none;align-items:center;justify-content:center;
+  background:rgba(8,15,35,.55);backdrop-filter:blur(2px)}
+#modal-ampliar.abierto{display:flex}
+.ma-caja{width:min(1180px,92vw);max-height:88vh;overflow:auto;background:var(--surface);color:var(--text);
+  border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.35);padding:20px 28px 26px}
+.ma-cab{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:14px}
+.ma-titulo{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);font-weight:600}
+.ma-cerrar{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--border-2);background:var(--surface-2);
+  color:var(--text);border-radius:999px;padding:6px 14px;cursor:pointer}
+.ma-cuerpo .grafico-barras{padding:26px 28px}
+.ma-cuerpo .fila-barra{grid-template-columns:250px minmax(0,1fr) 130px 150px;margin-bottom:20px}
+.ma-cuerpo .fb-nombre{font-size:17px}
+.ma-cuerpo .fb-pista{height:40px}
+.ma-cuerpo .fb-num{font-size:21px}
+.ma-cuerpo .fb-delta{font-size:14px}
+.ma-cuerpo .fb-leyenda{font-size:12.5px}
+.ma-cuerpo .grafico-linea svg{width:100%;height:auto}
+.ma-cuerpo .btn-ampliar{display:none}
+@media (max-width:760px){.ma-cuerpo .fila-barra{grid-template-columns:minmax(0,1fr) 100px}}
 </style>
 </head>
 <body>
@@ -1459,18 +1539,19 @@ html[data-tema="oscuro"] .kband{color:var(--gold-2)}
       </div>
 
       <!-- ─── 4.5 · SECCIÓN 04: PREDICCIÓN 2027 ─── -->
-      <div class="vista" data-vista="proyeccion" role="region" aria-label="Predicción de la precipitación esperada para 2027">
+      <div class="vista" data-vista="proyeccion" role="region" aria-label="Predicción de la precipitación esperada para 2026 y 2027">
         <div class="vista-cab">
           <span class="etiqueta">Sección 04 · Pronóstico</span>
-          <h2>Predicción 2027</h2>
+          <h2>Predicción <span class="anio-proy">2027</span></h2>
           <p id="proy-intro">Precipitación media nacional esperada para 2027 con Random Forest full, el modelo ganador.</p>
         </div>
 
+        <div class="selector-anio selector-proy" id="sel-anio-proy" role="group" aria-label="Año de la predicción"><button type="button" data-anio="2026" aria-pressed="false">2026</button><button type="button" data-anio="2027" class="activo" aria-pressed="true">2027</button></div>
         <div class="chips-proy" id="proy-chips"></div>
 
         <div class="grafico-linea">
           <svg id="svg-proyeccion" viewBox="0 0 920 380" preserveAspectRatio="xMidYMid meet"
-               role="img" aria-label="Gráfico de línea con la precipitación media nacional esperada para cada mes de 2027"></svg>
+               role="img" aria-label="Gráfico de línea con la precipitación media nacional esperada para cada mes del año seleccionado"></svg>
         </div>
         <p class="nota-grafico" id="proy-nota"></p>
       </div>
@@ -1498,11 +1579,12 @@ html[data-tema="oscuro"] .kband{color:var(--gold-2)}
 
             <div class="tira-meses" id="tira-meses">
               <div class="tira-cab">
-                <h3>Predicción mensual · 2027</h3>
+                <h3>Predicción mensual · <span class="anio-proy">2027</span></h3>
+                <div class="selector-anio" role="group" aria-label="Año de la predicción"><button type="button" data-anio="2026" aria-pressed="false">2026</button><button type="button" data-anio="2027" class="activo" aria-pressed="true">2027</button></div>
                 <button type="button" class="btn-historico" id="btn-historico">Ver media histórica</button>
               </div>
               <div class="meses-grid" id="meses-grid"></div>
-              <p class="tira-nota">Predicción de la precipitación esperada para 2027 con Random Forest full.</p>
+              <p class="tira-nota">Predicción de la precipitación esperada para 2026 y 2027 con Random Forest full (proyección recursiva).</p>
             </div>
 
   </div>
@@ -1538,7 +1620,7 @@ html[data-tema="oscuro"] .kband{color:var(--gold-2)}
 
       <button class="seccion" type="button" data-seccion="proyeccion" aria-pressed="false">
         <span class="num">04</span>
-        <span class="txt"><b>Predicción 2027</b><span>Precipitación esperada · Random Forest</span></span>
+        <span class="txt"><b>Predicción 2026–2027</b><span>Precipitación esperada · Random Forest</span></span>
         <span class="flecha" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
         </span>
@@ -1668,6 +1750,8 @@ html[data-tema="oscuro"] .kband{color:var(--gold-2)}
   /* ---------- 6.5 · Mapa ---------- */
   var MAX_MM = 0, DEPTO_FIJO = null;
   var MES_ACTIVO = null, MAX_TIRA = 0;
+  var ANIO_PROY = "2027";
+  var PROY = { "2026": DATOS.proyeccion2026, "2027": DATOS.proyeccion };
 
   function valorDepto(d) {
     if (MES_ACTIVO) {
@@ -1678,7 +1762,7 @@ html[data-tema="oscuro"] .kband{color:var(--gold-2)}
   }
 
   function promMensual(nombre) {
-    var arr = DATOS.mensual["2027"][nombre];
+    var arr = DATOS.mensual[ANIO_PROY][nombre];
     if (!arr) return 0;
     return arr.reduce(function (a, b) { return a + b; }, 0) / arr.length;
   }
@@ -1698,8 +1782,8 @@ html[data-tema="oscuro"] .kband{color:var(--gold-2)}
     }).join("");
 
     if (MES_ACTIVO) {
-      $("#mapa-titulo").textContent = "Precipitación esperada · " + mesLargoNum(MES_ACTIVO.mes) + " 2027";
-      $("#mapa-subtitulo").textContent = "Predicción 2027 con Random Forest full. Pase el cursor sobre un departamento para ver su ficha.";
+      $("#mapa-titulo").textContent = "Precipitación esperada · " + mesLargoNum(MES_ACTIVO.mes) + " " + ANIO_PROY;
+      $("#mapa-subtitulo").textContent = "Predicción " + ANIO_PROY + " con Random Forest full. Pase el cursor sobre un departamento para ver su ficha.";
       $("#leyenda-tit").textContent = "Precipitación esperada (mm/mes)";
       $("#mapa-fuente").innerHTML = "Fuente: Random Forest full, proyección recursiva<br>10 665 celdas terrestres (máscara departamental)";
     } else {
@@ -1780,21 +1864,22 @@ html[data-tema="oscuro"] .kband{color:var(--gold-2)}
     $("#fd-nota").innerHTML = "Celdas PISCOp: <b>" + fmtInt(d.celdas) +
       "</b> · Mes más lluvioso histórico: <b>" + fmt(d.mmMes) + " mm</b>" +
       (MES_ACTIVO ? "" :
-        "<br>Predicción 2027 (Random Forest): <b>" + fmt(promMensual(d.n)) + " mm/mes</b>");
+        "<br>Predicción " + ANIO_PROY + " (Random Forest): <b>" + fmt(promMensual(d.n)) + " mm/mes</b>");
   }
 
   function maxTira() {
     var max = 0;
     DATOS.departamentos.forEach(function (d) {
-      var arr = DATOS.mensual["2027"][d.n] || [];
-      arr.forEach(function (v) { if (v > max) max = v; });
+      Object.keys(DATOS.mensual).forEach(function (a) {
+        (DATOS.mensual[a][d.n] || []).forEach(function (v) { if (v > max) max = v; });
+      });
     });
     return max;
   }
 
   function miniMapa(mes) {
     var paths = DATOS.departamentos.map(function (d) {
-      var arr = DATOS.mensual["2027"][d.n] || [];
+      var arr = DATOS.mensual[ANIO_PROY][d.n] || [];
       var v = arr[mes - 1] || 0;
       return '<path d="' + d.d + '" fill="' + colorEn(Math.sqrt(v / MAX_TIRA)) + '"></path>';
     }).join("");
@@ -1810,12 +1895,12 @@ html[data-tema="oscuro"] .kband{color:var(--gold-2)}
       var activo = MES_ACTIVO && MES_ACTIVO.mes === i + 1;
       return '<button type="button" class="mes-card' + (activo ? " activo" : "") +
         '" data-mes="' + (i + 1) + '" title="' +
-        esc(m + " 2027") + '">' + miniMapa(i + 1) +
+        esc(m + " " + ANIO_PROY) + '">' + miniMapa(i + 1) +
         '<span class="mes-nombre">' + m + "</span></button>";
     }).join("");
     $$("#meses-grid .mes-card").forEach(function (b) {
       b.addEventListener("click", function () {
-        MES_ACTIVO = { anio: "2027", mes: Number(b.getAttribute("data-mes")) };
+        MES_ACTIVO = { anio: ANIO_PROY, mes: Number(b.getAttribute("data-mes")) };
         pintarMapa();
         pintarTiraMeses();
       });
@@ -1986,6 +2071,7 @@ html[data-tema="oscuro"] .kband{color:var(--gold-2)}
         p.setAttribute("aria-selected", on);
       });
       pintarBarras();
+      animarBarras();
     });
 
     var mejorRMSE = Math.min.apply(null, DATOS.modelos.map(function (m) { return m.rmse; }));
@@ -2117,14 +2203,14 @@ html[data-tema="oscuro"] .kband{color:var(--gold-2)}
 
   /* ---------- 6.9 · Predicción 2027 ---------- */
   function pintarProyeccion() {
-    var serie = DATOS.proyeccion.serie;
+    var serie = PROY[ANIO_PROY].serie;
     var valores = serie.map(function (p) { return p.mm; });
     var maxV = Math.max.apply(null, valores), minV = Math.min.apply(null, valores);
     var iMax = valores.indexOf(maxV), iMin = valores.indexOf(minV);
     var suma = valores.reduce(function (a, b) { return a + b; }, 0);
     var media = suma / valores.length;
 
-    $("#proy-intro").textContent = "Precipitación media nacional esperada para 2027 con Random Forest full, el modelo ganador.";
+    $("#proy-intro").textContent = "Precipitación media nacional esperada para " + ANIO_PROY + " con Random Forest full, el modelo ganador.";
 
     var chips = [
       ["Máximo esperado", fmt(maxV) + "<small>mm</small> · " + mesLargo(serie[iMax].mes), true],
@@ -2183,14 +2269,19 @@ html[data-tema="oscuro"] .kband{color:var(--gold-2)}
       serie.map(function (p, i) {
         return '<circle class="gl-punto' + (i === iMax ? " max" : "") + '" cx="' + puntosXY[i][0].toFixed(1) +
                '" cy="' + puntosXY[i][1].toFixed(1) + '" r="' + (i === iMax ? 6 : 4.4) + '">' +
-               "<title>" + esc(mesLargo(p.mes) + " " + DATOS.proyeccion.anio + ": " + fmt(p.mm) + " mm") +
+               "<title>" + esc(mesLargo(p.mes) + " " + ANIO_PROY + ": " + fmt(p.mm) + " mm") +
                "</title></circle>";
       }).join("") +
       anotacion(iMax, "Máx " + fmt(maxV) + " mm", "max", true) +
       anotacion(iMin, "Mín " + fmt(minV) + " mm", "min", false) +
       '<text class="gl-eje-txt" x="' + ML + '" y="' + (H - 12) + '">mm/mes</text>';
 
-    $("#proy-nota").innerHTML = "Proyección generada con Random Forest full (modelo ganador, MAE 47,51 mm), estrategia recursiva de 24 meses, coherente con la Metodología y la Tabla 10.";
+    var tot = function (a) { return PROY[a].serie.reduce(function (s, p) { return s + p.mm; }, 0); };
+    var t26 = tot("2026"), t27 = tot("2027"), dif = t27 - t26;
+    $("#proy-nota").innerHTML = "Proyección generada con Random Forest full (modelo ganador, MAE 47,51 mm), estrategia recursiva de 24 meses " +
+      "(2026 = horizontes 1 a 12; 2027 = horizontes 13 a 24), coherente con la Metodología y la Tabla 10. " +
+      "Total anual: 2026 = <b>" + fmt(t26) + " mm</b>; 2027 = <b>" + fmt(t27) + " mm</b> (diferencia de " + (dif >= 0 ? "+" : "") +
+      fmt(dif) + " mm, " + (dif >= 0 ? "+" : "") + fmt(100 * dif / t26, 1) + " %), menor que el error del modelo.";
   }
 
   function animarLinea() {
@@ -2407,7 +2498,7 @@ html[data-tema="oscuro"] .kband{color:var(--gold-2)}
     ficha: "Sección 01 · ficha de registros",
     metricas: "Sección 02 · métricas de calidad",
     resultados: "Sección 03 · resultados del experimento",
-    proyeccion: "Sección 04 · predicción 2027",
+    proyeccion: "Sección 04 · predicción 2026–2027",
     kdd: "Sección 05 · proceso KDD"
   };
   var vistaActual = "mapa";
@@ -2469,12 +2560,35 @@ html[data-tema="oscuro"] .kband{color:var(--gold-2)}
     });
   }
 
+  /* ---------- 6.12b · Selector de año de la predicción (2026 / 2027) ---------- */
+  function cambiarAnio(a) {
+    if (!PROY[a]) return;
+    ANIO_PROY = a;
+    if (MES_ACTIVO) MES_ACTIVO.anio = a;
+    $$(".selector-anio button[data-anio]").forEach(function (b) {
+      var on = b.getAttribute("data-anio") === a;
+      b.classList.toggle("activo", on);
+      b.setAttribute("aria-pressed", on);
+    });
+    $$(".anio-proy").forEach(function (e) { e.textContent = a; });
+    pintarProyeccion();
+    if (vistaActual === "proyeccion") animarLinea();
+    pintarMapa();
+    pintarTiraMeses();
+  }
+  function conectarAnio() {
+    $$(".selector-anio button[data-anio]").forEach(function (b) {
+      b.addEventListener("click", function () { cambiarAnio(b.getAttribute("data-anio")); });
+    });
+  }
+
   /* ---------- 6.13 · Inicio ---------- */
   function iniciar() {
     pintarCabecera();
     pintarMapa();
     pintarTiraMeses();
     conectarTiraMeses();
+    conectarAnio();
     pintarFicha();
     pintarMetricas();
     pintarResultados();
@@ -2493,6 +2607,58 @@ html[data-tema="oscuro"] .kband{color:var(--gold-2)}
 })();
 </script>
 
+<script>
+/* ══════════ Ampliar gráficos ══════════
+   Mueve los nodos reales a una ventana grande (no pantalla completa); las pestañas siguen funcionando. */
+(function () {
+  var ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
+  var modal = document.createElement("div");
+  modal.id = "modal-ampliar";
+  modal.setAttribute("role", "dialog"); modal.setAttribute("aria-modal", "true");
+  modal.innerHTML = '<div class="ma-caja"><div class="ma-cab"><span class="ma-titulo"></span>' +
+    '<button type="button" class="ma-cerrar">✕ Cerrar</button></div><div class="ma-cuerpo"></div></div>';
+  document.body.appendChild(modal);
+  var cuerpo = modal.querySelector(".ma-cuerpo"), guardados = [];
+  function abrir(titulo, nodos) {
+    guardados = nodos.map(function (n) { return { n: n, padre: n.parentNode, sig: n.nextSibling }; });
+    nodos.forEach(function (n) { cuerpo.appendChild(n); });
+    modal.querySelector(".ma-titulo").textContent = titulo;
+    modal.classList.add("abierto");
+    document.body.style.overflow = "hidden";
+    modal.querySelector(".ma-cerrar").focus();
+  }
+  function cerrar() {
+    if (!modal.classList.contains("abierto")) return;
+    guardados.slice().reverse().forEach(function (g) { g.padre.insertBefore(g.n, g.sig); });
+    guardados = [];
+    modal.classList.remove("abierto");
+    document.body.style.overflow = "";
+  }
+  modal.addEventListener("click", function (e) { if (e.target === modal) cerrar(); });
+  modal.querySelector(".ma-cerrar").addEventListener("click", cerrar);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") cerrar(); });
+  var q = function (s) { return document.querySelector(s); };
+  function boton(zona, titulo, nodos) {
+    if (!zona) return;
+    zona.classList.add("zona-ampliable");
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "btn-ampliar";
+    b.innerHTML = ICO + "Ampliar";
+    b.setAttribute("aria-label", "Ampliar " + titulo);
+    b.addEventListener("click", function () { abrir(titulo, nodos().filter(Boolean)); });
+    zona.appendChild(b);
+  }
+  /* se monta después de iniciar(): el panel redibuja las pestañas al arrancar */
+  function montar() {
+    boton(q("#res-pills"), "Resultados del experimento",
+          function () { return [q("#res-pills"), q('[data-vista="resultados"] .grafico-barras'), q("#res-nota")]; });
+    boton(q("#sel-anio-proy"), "Predicción nacional · Random Forest",
+          function () { return [q("#sel-anio-proy"), q("#proy-chips"), q('[data-vista="proyeccion"] .grafico-linea'), q("#proy-nota")]; });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", montar);
+  else montar();
+})();
+</script>
 </body>
 </html>
 

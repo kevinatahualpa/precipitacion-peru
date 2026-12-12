@@ -1,4 +1,16 @@
 Mes;Precipitacion media nacional (mm);Periodo;Modelo
+Ene;238.63;2026;Random Forest full
+Feb;243.15;2026;Random Forest full
+Mar;242.00;2026;Random Forest full
+Abr;208.03;2026;Random Forest full
+May;159.74;2026;Random Forest full
+Jun;145.63;2026;Random Forest full
+Jul;106.25;2026;Random Forest full
+Ago;107.46;2026;Random Forest full
+Set;131.33;2026;Random Forest full
+Oct;179.68;2026;Random Forest full
+Nov;190.42;2026;Random Forest full
+Dic;245.44;2026;Random Forest full
 Ene;243.92;2027;Random Forest full
 Feb;245.84;2027;Random Forest full
 Mar;251.06;2027;Random Forest full
