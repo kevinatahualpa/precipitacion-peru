@@ -2189,12 +2189,21 @@ html[data-tema="oscuro"] .kband{color:var(--gold-2)}
     var min = Math.min.apply(null, lista.map(function (m) { return m[cfg.clave]; }));
     var mejorValor = cfg.dir === "min" ? min : max;
 
-    $("#res-eje-izq").textContent = "Eje horizontal desde 0 " + cfg.sufijo;
-    $("#res-eje-der").textContent = "máximo " + fmt(max, cfg.dec) + " " + cfg.sufijo;
+    /* Escala: en MAE y RMSE (menor es mejor) la pista llega a 1,12 veces el peor valor,
+       así la barra más corta es la mejor y queda espacio libre; en R² la pista va de 0 a 1. */
+    var baseP = DATOS.persistencia || {};
+    var ref = cfg.dir === "min" ? max * 1.12 : 1;
+    if (cfg.dir === "min") {
+      $("#res-eje-izq").textContent = "0 " + cfg.sufijo + " · barra más corta = menor error";
+      $("#res-eje-der").textContent = "escala de 0 a " + fmt(ref, cfg.dec) + " " + cfg.sufijo;
+    } else {
+      $("#res-eje-izq").textContent = "0 · barra más larga = mejor ajuste";
+      $("#res-eje-der").textContent = "1 = ajuste perfecto";
+    }
 
     $("#res-barras").innerHTML = lista.map(function (m) {
       var v = m[cfg.clave];
-      var ancho = Math.max(2, (v / max) * 100);
+      var ancho = Math.max(2, Math.min(100, (v / ref) * 100));
       var esGanador = m.modelo === GANADOR.modelo;
       var esMejorMetrica = Math.abs(v - mejorValor) < 1e-9;
       var delta = cfg.dir === "min" ? v - mejorValor : mejorValor - v;
@@ -2222,7 +2231,7 @@ html[data-tema="oscuro"] .kband{color:var(--gold-2)}
       "<b>Modelo ganador:</b> " + esc(GANADOR.modelo) + ", definido por el menor RMSE y el mayor R² del experimento." +
       (otro ? " El valor más bajo de " + esc(cfg.etiqueta) + " corresponde a " + esc(otro.modelo) +
               " (" + fmt(otro[cfg.clave], cfg.dec) + " " + cfg.sufijo + ")." : "") +
-      " Las barras se dibujan desde cero; los valores exactos se indican a la derecha." +
+      (cfg.dir === "min" ? " Las barras se dibujan desde cero y dejan un margen libre al final: una barra más corta indica menor error (más espacio libre = mejor)." : " Las barras se dibujan desde cero hasta 1, el ajuste perfecto: una barra más larga indica mejor ajuste.") + " Los valores exactos se indican a la derecha." +
       (DATOS.dominio ? " Las métricas corresponden al dominio completo de PISCOp (" +
         fmtInt(DATOS.dominio.celdas) + " celdas); en territorio peruano el MAE del ganador es " +
         fmt(DATOS.dominio.maePeru) + " mm." : "");
