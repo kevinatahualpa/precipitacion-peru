@@ -245,8 +245,8 @@ const DATOS = {
       clave: "r2", dec: 3, unidad: "",
       medidor: "r2", decMedidor: 3,
       def: "Proporción de la variabilidad de la precipitación mensual que es explicada por el modelo.",
-      umbral: "R² mayor o igual que 0,75 (nivel excelente)",
-      umbralNum: 0.75, op: ">="
+      umbral: "R² mayor o igual que 0,60 (nivel aceptable; excelente desde 0,85, Tabla 2)",
+      umbralNum: 0.60, op: ">="
     }
   ],
 
@@ -450,29 +450,39 @@ const DATOS = {
 
     /* Zona 04 · Evaluación — métricas del modelo ganador y sus umbrales.
        rel = métrica del modelo / métrica de la persistencia.
-       Umbrales: rel MAE y rel RMSE < 0,90 · R² ≥ 0,75.
+       Criterios de la Tabla 2: rel. MAE y rel. RMSE < 0,90 excelente · R² de 0,60 a 0,85 aceptable.
        Se rotula la configuración porque la corrida probó tres: base
        (4 variables), clim (6) y full (10); estas métricas son de full. */
     evaluacion: {
       modelo: "Random Forest",
       config: "config. full · 10 variables",
       metricas: [
-        { sigla: "MAE",  valor: "47,51 mm", rel: "0,47", nota: "rel. vs persistencia (102,16 mm)", cumple: true },
-        { sigla: "RMSE", valor: "74,33 mm", rel: "0,49", nota: "rel. vs persistencia (152,00 mm)", cumple: true },
-        { sigla: "R²",   valor: "0,799",  rel: "—",    nota: "coeficiente de determinación",     cumple: true }
+        { sigla: "MAE",  valor: "47,51 mm", rel: "0,47", nota: "rel. vs persistencia (102,16 mm)", cumple: true, calif: "EXCELENTE" },
+        { sigla: "RMSE", valor: "74,33 mm", rel: "0,49", nota: "rel. vs persistencia (152,00 mm)", cumple: true, calif: "EXCELENTE" },
+        { sigla: "R²",   valor: "0,799",  rel: "—",    nota: "coeficiente de determinación (0,60–0,85)",     cumple: true, calif: "ACEPTABLE" }
       ],
-      veredicto: "3 de 3 umbrales de aceptación cumplidos",
+      veredicto: "MAE y RMSE: excelente · R²: aceptable (criterios de la Tabla 2)",
       skill: "Skill frente a la persistencia: 0,535",
-      significancia: "Diebold-Mariano (p < 0,001) y Wilcoxon (p = 2,19 × 10⁻²³) confirman la mejora sobre la persistencia"
+      significancia: "Diebold-Mariano y Wilcoxon (p < 0,001) confirman la mejora sobre la persistencia; frente a la climatología media (MAE 47,65 mm) la diferencia no fue significativa (p = 0,5911 y p = 0,3893)."
     },
+
+    /* Herramientas y procedimiento de cada zona (Kaggle fue el entorno de cómputo de todo el experimento) */
+    herramientas: [
+      "<b>Fuente:</b> archivo <b>PISCOp_m.nc</b> (NetCDF) del SENAMHI, versión 1 en Figshare · técnica: análisis documental con ficha de registro.",
+      "<b>Herramienta:</b> notebooks de <b>Kaggle</b> con Python (xarray · NumPy · pandas) → <b>features.parquet</b> con μ y σ por celda y mes (1981–2014) y rezagos 1 · 2 · 3 · 12.",
+      "<b>Entrenamiento en Kaggle:</b> scikit-learn 1.6.1 · XGBoost · FAISS (HNSW) · validación cruzada temporal de 3 ventanas expansivas · semilla 42 · 12 combinaciones (4 algoritmos × base, clim y full).",
+      "<b>Evaluación en Kaggle:</b> MAE, RMSE, R² y PBIAS · pruebas de Diebold-Mariano y Wilcoxon (SciPy) por mes frente a la persistencia y la climatología · backtest recursivo 2015–2025.",
+      "<b>Producto:</b> proyección recursiva 2026–2027 con Random Forest ejecutada en <b>Kaggle</b> y publicada en este panel (GitHub Pages)."
+    ],
 
     /* Zona 05 · Reporte */
     reporte: {
-      titulo: "System summary",
+      titulo: "Síntesis de resultados",
       conclusiones: [
         "Random Forest obtuvo el mejor desempeño en MAE, RMSE y R² (47,51 mm, 74,33 mm y 0,799).",
         "Los 4 algoritmos superaron los umbrales de aceptación y la línea base de persistencia (102,16 mm).",
-        "La predicción 2027 y el análisis regional de los 25 departamentos se calcularon con Random Forest full, el modelo ganador."
+        "La climatología media obtuvo un MAE de 47,65 mm: Random Forest la superó por 0,14 mm, sin diferencia significativa.",
+        "La predicción 2026–2027 y el análisis regional de los 25 departamentos se calcularon con Random Forest full, el modelo ganador."
       ],
       pie: "Datos: PISCOp v3.0 (SENAMHI) · 1982–2025 · 15 431 328 registros · cifras de la corrida final (12/12 experimentos)"
     }
@@ -1353,6 +1363,30 @@ html[data-tema="oscuro"] .kband{color:var(--gold-2)}
 .ma-cuerpo .grafico-linea svg{width:100%;height:auto}
 .ma-cuerpo .btn-ampliar{display:none}
 @media (max-width:760px){.ma-cuerpo .fila-barra{grid-template-columns:minmax(0,1fr) 100px}}
+
+/* Ampliar secciones: ajustes de la ventana y KDD horizontal */
+.vista-cab.zona-ampliable{padding-right:110px}
+.ma-caja.ancha{width:97vw;max-height:92vh}
+.ma-cuerpo .vista-cab{padding-right:0}
+.ma-cuerpo .kdd{flex-direction:row;align-items:stretch;overflow-x:auto;padding-bottom:10px}
+.ma-cuerpo .kdd .kzona{flex:1 1 0;min-width:240px;opacity:1;clip-path:none}
+.ma-cuerpo .kdd .kflecha{width:40px;height:auto;align-self:center}
+.ma-cuerpo .kdd .kflecha .shape{transform:rotate(-90deg)}
+.ma-cuerpo .kmodels{grid-template-columns:1fr}
+.kherr{font-size:12px;line-height:1.5;color:var(--text-2);background:var(--surface);border:1px dashed var(--border-2);
+  border-radius:8px;padding:8px 10px;margin-bottom:10px}
+.kherr b{color:var(--accent-ink)}
+.kmain > .kherr{margin:10px 12px 0}
+.ma-cuerpo .kkv th,.ma-cuerpo .kkv td{display:block;width:auto;white-space:normal}
+.ma-cuerpo .kkv th{border-bottom:0;padding-bottom:0}
+.ma-cuerpo .kmrow{grid-template-columns:44px 1fr auto}
+.ma-cuerpo .kmrow .kok{order:3}
+.ma-cuerpo .kmrow .rl{order:4;grid-column:1/-1}
+.ma-cuerpo .kcl{grid-template-columns:1fr}
+.ma-cuerpo .kcl li+li{border-left:0;border-top:1px solid var(--border)}.ma-cuerpo .kkv td,.ma-cuerpo .kkv th{overflow-wrap:anywhere}
+.ma-cuerpo .kclpie{text-align:left}
+.ma-cuerpo .kkv,.ma-cuerpo .kkv tbody,.ma-cuerpo .kkv tr{display:block;width:auto;max-width:100%;min-width:0!important}
+.ma-cuerpo .kkv td{white-space:normal!important;word-break:break-word}
 </style>
 </head>
 <body>
@@ -1749,6 +1783,7 @@ html[data-tema="oscuro"] .kband{color:var(--gold-2)}
 
   /* ---------- 6.5 · Mapa ---------- */
   var MAX_MM = 0, DEPTO_FIJO = null;
+  var PUESTOS = {}, ORDEN = [];
   var MES_ACTIVO = null, MAX_TIRA = 0;
   var ANIO_PROY = "2027";
   var PROY = { "2026": DATOS.proyeccion2026, "2027": DATOS.proyeccion };
@@ -1774,6 +1809,7 @@ html[data-tema="oscuro"] .kband{color:var(--gold-2)}
     var orden = deps.slice().sort(function (a, b) { return valorDepto(b) - valorDepto(a); });
     var puestos = {};
     orden.forEach(function (d, i) { puestos[d.n] = i + 1; });
+    PUESTOS = puestos; ORDEN = orden;
 
     $("#capa-deptos").innerHTML = deps.map(function (d) {
       var v = valorDepto(d);
@@ -1806,31 +1842,35 @@ html[data-tema="oscuro"] .kband{color:var(--gold-2)}
       return '<i style="left:' + pos.toFixed(2) + '%">' + fmt(v, 0) + "</i>";
     }).join("");
 
-    /* Interacción */
+    /* Interacción: los eventos se conectan una sola vez. Antes se acumulaban en cada
+       repintado (al elegir un mes) y un clic seleccionaba y deseleccionaba a la vez. */
     var capa = $("#capa-deptos");
-    capa.addEventListener("mouseover", function (e) {
-      var p = e.target.closest ? e.target.closest("path.depto") : null;
-      if (p && !DEPTO_FIJO) mostrarDepto(p.getAttribute("data-nombre"), puestos);
-    });
-    capa.addEventListener("click", function (e) {
-      var p = e.target.closest ? e.target.closest("path.depto") : null;
-      if (!p) return;
-      var nom = p.getAttribute("data-nombre");
-      if (DEPTO_FIJO === nom) {
-        DEPTO_FIJO = null;
-        p.classList.remove("sel");
-        var nuevo = orden[0].n;
-        mostrarDepto(nuevo, puestos);
-        marcarSel(nuevo);
-      } else {
-        DEPTO_FIJO = nom;
-        marcarSel(nom);
-        mostrarDepto(nom, puestos);
-      }
-    });
+    if (!capa.getAttribute("data-conectado")) {
+      capa.setAttribute("data-conectado", "1");
+      capa.addEventListener("mouseover", function (e) {
+        var p = e.target.closest ? e.target.closest("path.depto") : null;
+        if (p && !DEPTO_FIJO) mostrarDepto(p.getAttribute("data-nombre"), PUESTOS);
+      });
+      capa.addEventListener("click", function (e) {
+        var p = e.target.closest ? e.target.closest("path.depto") : null;
+        if (!p) return;
+        var nom = p.getAttribute("data-nombre");
+        if (DEPTO_FIJO === nom) {
+          DEPTO_FIJO = null;
+          var nuevo = ORDEN[0].n;
+          marcarSel(nuevo);
+          mostrarDepto(nuevo, PUESTOS);
+        } else {
+          DEPTO_FIJO = nom;
+          marcarSel(nom);
+          mostrarDepto(nom, PUESTOS);
+        }
+      });
+    }
 
-    marcarSel(orden[0].n);
-    mostrarDepto(orden[0].n, puestos);
+    var inicial = DEPTO_FIJO || orden[0].n;
+    marcarSel(inicial);
+    mostrarDepto(inicial, puestos);
     pintarLluvia();
   }
 
@@ -2331,6 +2371,7 @@ html[data-tema="oscuro"] .kband{color:var(--gold-2)}
   function pintarKdd() {
     var K = DATOS.kdd;
     if (!K) return;
+    function herr(i) { var h = (K.herramientas || [])[i]; return h ? '<div class="kherr">' + h + "</div>" : ""; }
 
     /* ── Zona 01 · Recolección ── */
     var kvFilas = (K.kv || []).map(function (f) {
@@ -2342,7 +2383,7 @@ html[data-tema="oscuro"] .kband{color:var(--gold-2)}
         '<div class="kband">01 · RAW DATA</div>' +
         '<div class="kmain">' +
           '<h2 class="kzhead"><span>Recolección de datos</span></h2>' +
-          '<div class="kzbody">' +
+          '<div class="kzbody">' + herr(0) +
             '<div class="ksrcbar">' + esc(K.fuente.sigla) + " <small>(" + esc(K.fuente.org) + ")</small></div>" +
             '<table class="kkv">' + kvFilas +
               '<tr><td colspan="2" class="total">' + fmtInt(K.registros) + " registros celda-mes</td></tr>" +
@@ -2362,7 +2403,7 @@ html[data-tema="oscuro"] .kband{color:var(--gold-2)}
         '<div class="kband">02 · CLEANING</div>' +
         '<div class="kmain">' +
           '<h2 class="kzhead"><span>Preprocesamiento (ETL)</span></h2>' +
-          '<div class="kzbody">' +
+          '<div class="kzbody">' + herr(1) +
             '<div class="kpanel">' +
               "<h3>Limpieza de centinelas <small>esquema del proceso</small></h3>" +
               '<div class="kleen">' +
@@ -2415,7 +2456,7 @@ html[data-tema="oscuro"] .kband{color:var(--gold-2)}
         '<div class="kband">03 · TRAIN</div>' +
         '<div class="kmain">' +
           '<h2 class="kzhead"><span>Modelos de regresión supervisada</span></h2>' +
-          '<div class="kzbody">' +
+          '<div class="kzbody">' + herr(2) +
             '<div class="kmodels">' + modelos + "</div>" +
             '<p class="kextra">Configuración <b>full</b> — 10 variables: ubicación, mes del año, ' +
               "climatología de la celda (μ y σ) y rezagos 1 · 2 · 3 · 12. Las barras se escalan " +
@@ -2432,7 +2473,7 @@ html[data-tema="oscuro"] .kband{color:var(--gold-2)}
         '<span class="m">' + esc(m.sigla) + "</span>" +
         '<span class="v">' + esc(m.valor) + "</span>" +
         '<span class="rl">' + esc(m.nota) + (m.rel !== "—" ? " · <b>" + esc(m.rel) + "</b>" : "") + "</span>" +
-        (m.cumple ? '<span class="kok">CUMPLE</span>' : "") +
+        (m.calif ? '<span class="kok">' + esc(m.calif) + "</span>" : (m.cumple ? '<span class="kok">CUMPLE</span>' : "")) +
       "</div>";
     }).join("");
 
@@ -2441,7 +2482,7 @@ html[data-tema="oscuro"] .kband{color:var(--gold-2)}
         '<div class="kband">04 · EVAL</div>' +
         '<div class="kmain">' +
           '<h2 class="kzhead"><span>Resultados</span></h2>' +
-          '<div class="kzbody">' +
+          '<div class="kzbody">' + herr(3) +
             '<div class="kstrip">Métricas · ' + esc(EV.modelo) + " · " + esc(EV.config) + "</div>" +
             '<div class="kmt">' + filas + "</div>" +
             '<div class="kverdict">' + esc(EV.veredicto) + "</div>" +
@@ -2460,7 +2501,7 @@ html[data-tema="oscuro"] .kband{color:var(--gold-2)}
       '<section class="kzona" style="--d:.48s" aria-label="Conclusiones">' +
         '<div class="kband">05 · REPORT</div>' +
         '<div class="kmain">' +
-          '<h2 class="kzhead"><span>' + esc(R.titulo) + "</span></h2>" +
+          '<h2 class="kzhead"><span>' + esc(R.titulo) + "</span></h2>" + herr(4) +
           '<ul class="kcl">' + conclusiones + "</ul>" +
           '<p class="kclpie">' + esc(R.pie) + "</p>" +
         "</div>" +
@@ -2608,8 +2649,9 @@ html[data-tema="oscuro"] .kband{color:var(--gold-2)}
 </script>
 
 <script>
-/* ══════════ Ampliar gráficos ══════════
-   Mueve los nodos reales a una ventana grande (no pantalla completa); las pestañas siguen funcionando. */
+/* ══════════ Ampliar secciones ══════════
+   Cada sección (01 a 05) tiene un botón «Ampliar» que lleva su contenido real (no una copia)
+   a una ventana grande; pestañas y botones siguen funcionando. El proceso KDD se muestra en horizontal. */
 (function () {
   var ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
   var modal = document.createElement("div");
@@ -2618,13 +2660,15 @@ html[data-tema="oscuro"] .kband{color:var(--gold-2)}
   modal.innerHTML = '<div class="ma-caja"><div class="ma-cab"><span class="ma-titulo"></span>' +
     '<button type="button" class="ma-cerrar">✕ Cerrar</button></div><div class="ma-cuerpo"></div></div>';
   document.body.appendChild(modal);
-  var cuerpo = modal.querySelector(".ma-cuerpo"), guardados = [];
-  function abrir(titulo, nodos) {
+  var caja = modal.querySelector(".ma-caja"), cuerpo = modal.querySelector(".ma-cuerpo"), guardados = [];
+  function abrir(titulo, nodos, ancha) {
     guardados = nodos.map(function (n) { return { n: n, padre: n.parentNode, sig: n.nextSibling }; });
     nodos.forEach(function (n) { cuerpo.appendChild(n); });
     modal.querySelector(".ma-titulo").textContent = titulo;
+    caja.classList.toggle("ancha", !!ancha);
     modal.classList.add("abierto");
     document.body.style.overflow = "hidden";
+    cuerpo.scrollTop = 0;
     modal.querySelector(".ma-cerrar").focus();
   }
   function cerrar() {
@@ -2637,23 +2681,22 @@ html[data-tema="oscuro"] .kband{color:var(--gold-2)}
   modal.addEventListener("click", function (e) { if (e.target === modal) cerrar(); });
   modal.querySelector(".ma-cerrar").addEventListener("click", cerrar);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") cerrar(); });
-  var q = function (s) { return document.querySelector(s); };
-  function boton(zona, titulo, nodos) {
-    if (!zona) return;
-    zona.classList.add("zona-ampliable");
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "btn-ampliar";
-    b.innerHTML = ICO + "Ampliar";
-    b.setAttribute("aria-label", "Ampliar " + titulo);
-    b.addEventListener("click", function () { abrir(titulo, nodos().filter(Boolean)); });
-    zona.appendChild(b);
-  }
-  /* se monta después de iniciar(): el panel redibuja las pestañas al arrancar */
   function montar() {
-    boton(q("#res-pills"), "Resultados del experimento",
-          function () { return [q("#res-pills"), q('[data-vista="resultados"] .grafico-barras'), q("#res-nota")]; });
-    boton(q("#sel-anio-proy"), "Predicción nacional · Random Forest",
-          function () { return [q("#sel-anio-proy"), q("#proy-chips"), q('[data-vista="proyeccion"] .grafico-linea'), q("#proy-nota")]; });
+    Array.prototype.forEach.call(document.querySelectorAll(".vista[data-vista]"), function (v) {
+      var id = v.getAttribute("data-vista");
+      var cab = v.querySelector(".vista-cab");
+      if (id === "mapa" || !cab) return;
+      cab.classList.add("zona-ampliable");
+      var h = cab.querySelector("h2");
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "btn-ampliar";
+      b.innerHTML = ICO + "Ampliar";
+      b.setAttribute("aria-label", "Ampliar la sección " + (h ? h.textContent : id));
+      b.addEventListener("click", function () {
+        abrir((h ? h.textContent : id), Array.prototype.slice.call(v.children), id === "kdd");
+      });
+      cab.appendChild(b);
+    });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", montar);
   else montar();
