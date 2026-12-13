@@ -307,7 +307,7 @@ const DATOS = {
 
   /* ── 6 · Predicción nacional 2027 (mm/mes) ──
      Random Forest full (modelo ganador), estrategia recursiva de 24 meses;
-     media de las celdas con igual peso (Tabla 10 del Anexo 10). */
+     media de las celdas con igual peso (anexo 10). */
   proyeccion: {
     anio: "2027",
     modelo: "Random Forest full (modelo ganador)",
@@ -2328,7 +2328,7 @@ html[data-tema="oscuro"] .kband{color:var(--gold-2)}
     var tot = function (a) { return PROY[a].serie.reduce(function (s, p) { return s + p.mm; }, 0); };
     var t26 = tot("2026"), t27 = tot("2027"), dif = t27 - t26;
     $("#proy-nota").innerHTML = "Proyección generada con Random Forest full (modelo ganador, MAE 47,51 mm), estrategia recursiva de 24 meses " +
-      "(2026 = horizontes 1 a 12; 2027 = horizontes 13 a 24), coherente con la Metodología y la Tabla 10. " +
+      "(2026 = horizontes 1 a 12; 2027 = horizontes 13 a 24), coherente con la Metodología y el anexo 10. " +
       "Total anual: 2026 = <b>" + fmt(t26) + " mm</b>; 2027 = <b>" + fmt(t27) + " mm</b> (diferencia de " + (dif >= 0 ? "+" : "") +
       fmt(dif) + " mm, " + (dif >= 0 ? "+" : "") + fmt(100 * dif / t26, 1) + " %), menor que el error del modelo.";
   }
